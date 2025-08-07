@@ -44,7 +44,11 @@ export default function Home() {
   }
 
   useEffect(()=>{
-    fetchMovies(search);
+    const debounce = setTimeout(() => {
+      fetchMovies(search);
+    },500)
+
+    return () => clearTimeout(debounce);
   },[search,type,page])
 
   const handleNext = () =>{
