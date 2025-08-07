@@ -26,7 +26,7 @@ const InputField:React.FC<Props>  = ({search, setSearch, type, setType}) => {
             <select
                 value={type}
                 onChange={(e) => setType(e.target.value)}
-                className="border px-[16px] py-[12px] rounded-tr-[999px] rounded-br-[999px]"
+                className="w-[35%] md:w-[25%] border px-[16px] py-[12px] rounded-tr-[999px] rounded-br-[999px]"
             >
                 <option value="">All</option>
                 <option value="movie">Movie</option>

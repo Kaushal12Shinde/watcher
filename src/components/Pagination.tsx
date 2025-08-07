@@ -22,7 +22,7 @@ const Pagination:React.FC<Props> = ({page, totalPages, setPage}) =>{
         <>
             <div className="max-w-[400px] mx-auto flex items-center my-[40px] gap-[12px] justify-center">
                 <button 
-                    className={`py-[12px] px-[18px] text-[#000] text-18 text-center rounded-[6px] font-[550] border-0 ${page > 1 ? '' : 'cursor-not-allowed'}`}
+                    className={`bg-white py-[12px] px-[18px] text-[#000] text-18 text-center rounded-[6px] font-[550] border-0 ${page > 1 ? '' : 'bg-white/50 cursor-not-allowed'}`}
                     onClick={handlePrev}
                     disabled={page <= 1}
                 >
@@ -33,7 +33,7 @@ const Pagination:React.FC<Props> = ({page, totalPages, setPage}) =>{
                     {page}
                 </button>
                 <button 
-                    className={`py-[12px] px-[18px] text-[#000] text-18 text-center rounded-[6px] font-[550] border-0 ${page < totalPages  ? '' : 'cursor-not-allowed'}`}
+                    className={`bg-white py-[12px] px-[18px] text-[#000] text-18 text-center rounded-[6px] font-[550] border-0 ${page < totalPages  ? '' : 'bg-white/50 cursor-not-allowed'}`}
                     onClick={handleNext}
                     disabled={page >= totalPages}
                 >

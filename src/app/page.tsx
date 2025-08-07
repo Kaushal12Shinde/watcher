@@ -75,13 +75,13 @@ export default function Home() {
   
   return (
     <>
-      <main className="relative min-h-screen">
-        <h1 className="text-[#fff] text-center pt-[50px]">Watcher</h1>
+      <main className="relative min-h-screen container">
+        <h1 className="text-[#fff] text-center pt-[30px] md:pt-[50px] text-[24px] md:text-[34px] font-bold">Watcher</h1>
         <InputField search={search} setSearch={setSearch} setType={setType} type={type} />
         {
           loading ?(
             <>
-              <div className="grid grid-cols-5 gap-y-[40px] gap-x-[18px] max-w-[1020px] mx-auto mt-[40px] blink">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-[40px] gap-x-[18px] max-w-[1020px] mx-auto mt-[30px] md:mt-[40px] blink">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <MovieCardLoader key={index}/>
                 ))}
@@ -92,7 +92,7 @@ export default function Home() {
             {
               movies.length > 0 && 
               <>
-                <div className="grid grid-cols-5 gap-y-[40px] gap-x-[18px] max-w-[1020px] mx-auto mt-[40px]">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-[40px] gap-x-[18px] max-w-[1020px] mx-auto mt-[30px] md:mt-[40px]">
                   { 
                     movies?.map((movie)=>
                       <MovieCard onClick={()=>handleMovieDetails(movie.imdbID)} key={movie.imdbID} movie={movie}/>
@@ -111,18 +111,19 @@ export default function Home() {
           <div className="flex items-center justify-center" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: '#000', zIndex: 9999 }}
           onClick={handleClose}
           >
-            <div className="flex flex-row gap-[20px] p-[20px] bg-[#1e1e1e] rounded-[12px] max-w-[700px] w-full mx-[20px]"
+            <div className="flex flex-col md:flex-row gap-[20px] p-[20px] bg-[#1e1e1e] rounded-[12px] max-w-[700px] w-full mx-[20px]"
             onClick={(e) => e.stopPropagation()}
             >
-              <img src={details?.Poster} className="rounded-[6px] max-w-[200px]" alt={details?.Title} />
+              <img src={details?.Poster} className="rounded-[6px] w-[140px] md:w-[200px]" alt={details?.Title} />
               <div className="text-white">
-                <h2 className="text-[#fff] font-semibold mb-1">{details?.Title}</h2>
+                <h2 className="text-[#fff] text-[18px] md:text-[22px] font-semibold mb-1">{details?.Title}</h2>
+                <p className="text-[#fff] mb-1">Genre: {details?.Genre}</p>
                 <p className="text-[#fff] mb-1">Year: {details?.Year}</p>
                 <p className="text-[#fff] mb-1">Rating: {details?.imdbRating}</p>
                 <p className="text-[#fff] mt-2">{details?.Plot}</p>
                 <button
                   onClick={handleClose}
-                  className="mt-4 bg-[#dd3544] text-[#fff] font-[550] py-[12px] px-[18px] rounded-[6px] border-0"
+                  className="mt-4 bg-[#dd3544] text-[#fff] font-[550] py-[8px] px-[18px] rounded-[6px] border-0"
                 >
                   Close
                 </button>

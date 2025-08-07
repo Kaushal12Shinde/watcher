@@ -1,15 +1,24 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-  ],
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Geist', 'sans-serif'],
-      },
+    content: [
+        "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+        "./src/components/**/*.{js,ts,jsx,tsx}",
+    ],
+    theme: {
+        container: {
+            center: true,
+            padding: "16px",
+            screens: {
+                mobile: "100%",
+                tablet: "100%",
+                desktop: "1290px",
+            },
+            },
+        extend: {
+            fontFamily: {
+            sans: ['Geist', 'sans-serif'],
+            },
+        },
     },
-  },
-  plugins: [],
-}
+    plugins: [],
+  }
