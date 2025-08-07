@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Watcher
 
-## Getting Started
+A responsive movie and series library built using Next.js, TypeScript, Tailwind CSS, and powered by the OMDb API. Features include real-time search with debounce, filtering, pagination, and detailed views—all optimized for smooth user experience across devices.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
+ 
+### Search & Display
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Real-Time Search**: Users can search movies or series by name.
+- **Debounced API Calls**: Search input is debounced to minimize unnecessary API requests.
+- **Paginated Results**: Each page displays 10 results, custom pagination logic implemented to fetch additional results seamlessly.
+- **Result Cards**: Each item displays - Poster image, Title, Type (Movie or Series), Release Year.
+- **Tab-based View**: Switch between Ongoing, Done, and Overdue tasks.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Filters
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Type Filter**: Users can filter search results by Movie, Series
 
-## Learn More
+### Movie Details (Bonus Feature)
 
-To learn more about Next.js, take a look at the following resources:
+- On clicking a result card, a modal appears with:
+    - Full Title
+    - Poster
+    - Genre
+    - Year
+    - PLot
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### UI/UX Highlights
+- Smooth Transitions: 
+    - Hover effects for interactive feedback.
+    - Pagination animations for seamless navigation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Responsive Design:
+    - Fully responsive across mobile, tablet, and desktop views.
 
-## Deploy on Vercel
+- Skeleton Loaders:
+    - Placeholder UI while data is being fetched from the API.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
