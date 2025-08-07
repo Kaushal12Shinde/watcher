@@ -39,3 +39,12 @@ input{
   font-weight: 800;
   font-style: normal;
 }
+
+@keyframes blinker {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.blink {
+  animation: blinker 0.6s infinite ease-in-out alternate;
+}
